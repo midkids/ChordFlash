@@ -6,7 +6,8 @@
 import SwiftUI
 
 struct ChordLibrary {
-    static let openChords = [
+    static func makeOpenChords() -> [Chord] {
+        [
         Chord(
             type: .open,
             name: "Am7",
@@ -175,10 +176,24 @@ struct ChordLibrary {
             fingerNumbers: ["", "", "3", "2", "1", ""],
             notes: "F major seventh"
         )
-    ]
+        ]
+    }
 
-    static var allChords: [Chord] {
-        openChords + barChords
+    static func makeDefaultChords() -> [Chord] {
+        let openChords = makeOpenChords()
+        let barChords = makeBarChords()
+
+        for (index, chord) in openChords.enumerated() {
+            chord.identifier = "factory-open-\(index)"
+            chord.displayOrder = index
+        }
+
+        for (index, chord) in barChords.enumerated() {
+            chord.identifier = "factory-bar-\(index)"
+            chord.displayOrder = index
+        }
+
+        return openChords + barChords
     }
 }
 

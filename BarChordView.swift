@@ -6,7 +6,8 @@
 import SwiftUI
 
 extension ChordLibrary {
-    static let barChords = [
+    static func makeBarChords() -> [Chord] {
+        [
         Chord(
             type: .bar,
             name: "A",
@@ -147,7 +148,8 @@ extension ChordLibrary {
             fingerNumbers: ["1", "3", "1", "4", "1", "1"],
             notes: "A minor seventh E-based bar chord"
         )
-    ]
+        ]
+    }
 }
 
 #Preview {

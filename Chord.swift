@@ -4,8 +4,9 @@
 //
 
 import Foundation
+import SwiftData
 
-enum ChordType {
+enum ChordType: String, CaseIterable, Codable {
     case open
     case bar
 
@@ -19,22 +20,41 @@ enum ChordType {
     }
 }
 
-struct Chord: Identifiable {
-    let id = UUID()
-    let type: ChordType
-    let name: String
-    let frets: [String]
-    let fingerNumbers: [String]
-    let notes: String
-    let stringNotes: [String]
+@Model
+final class Chord {
+    @Attribute(.unique) var identifier: String
+    var typeRawValue: String
+    var name: String
+    var frets: [String]
+    var fingerNumbers: [String]
+    var notes: String
+    var displayOrder: Int
 
-    init(type: ChordType, name: String, frets: [String], fingerNumbers: [String], notes: String) {
-        self.type = type
+    var type: ChordType {
+        get { ChordType(rawValue: typeRawValue) ?? .open }
+        set { typeRawValue = newValue.rawValue }
+    }
+
+    var stringNotes: [String] {
+        Chord.notesForFingering(frets)
+    }
+
+    init(
+        identifier: String = UUID().uuidString,
+        type: ChordType,
+        name: String,
+        frets: [String],
+        fingerNumbers: [String],
+        notes: String,
+        displayOrder: Int = 0
+    ) {
+        self.identifier = identifier
+        self.typeRawValue = type.rawValue
         self.name = name
         self.frets = frets
         self.fingerNumbers = fingerNumbers
         self.notes = notes
-        self.stringNotes = Chord.notesForFingering(frets)
+        self.displayOrder = displayOrder
     }
 
     private static let openStringOffsets: [Int] = [4, 9, 2, 7, 11, 4]
@@ -55,5 +75,16 @@ struct Chord: Identifiable {
         }
 
         return notes
+    }
+}
+
+@Model
+final class ChordLibraryMetadata {
+    @Attribute(.unique) var identifier: String
+    var seedVersion: Int
+
+    init(identifier: String, seedVersion: Int) {
+        self.identifier = identifier
+        self.seedVersion = seedVersion
     }
 }
