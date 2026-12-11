@@ -39,6 +39,7 @@ extension Color {
     static let chordFlashForeground = Color(hex: 0x2B8F8A)
     static let chordFlashSecondary = Color(hex: 0xE5B854)
     static let chordFlashBackground = Color(hex: 0xE8F5F0)
+    static let chordFlashSubtitle = Color(hex: 0x355451)
 }
 
 extension View {
@@ -63,32 +64,37 @@ struct ContentView: View {
                 Color.chordFlashBackground
                     .ignoresSafeArea()
 
-                VStack(spacing: 10) {
+                ScrollView {
+ //               VStack(spacing: 10) {
+                    VStack {
                     Image("ChordFlashHeader")
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 220, height: 180)
+                        .frame(width: 220, height: 120)
                         .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                         .accessibilityLabel("Guitar fretboard with chord flashcards")
 
-                    VStack(spacing: 6) {
-                        Text("Menu")
+//                    VStack(spacing: 6) {
+                    VStack {
+                        Text("Practice")
                         //    .font(.largeTitle.bold())
-                            .font(.title)
-                            .foregroundStyle(Color.chordFlashSecondary)
+                            .font(.largeTitle)
+                            .foregroundStyle(Color.chordFlashForeground)
 
-                        Text("Choose a chord set")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                        Text("and")
+                       Text("Choose a chord set and Practice or Mastery Mode")
+                            .font(.system(size: 15))
+                            .foregroundStyle(Color.chordFlashSubtitle)
+/*                        Text("and")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                         Text("Practice or Mastery Mode")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
+ */
                     }
 
-                    VStack(spacing: 14) {
+//                    VStack(spacing: 14) {
+                    VStack {
                         Text("Open Chords")
                             .font(.title)
                             .foregroundStyle(Color.chordFlashSecondary)
@@ -115,10 +121,22 @@ struct ContentView: View {
                         } label: {
                             MenuRow(title: "Mastery Mode", systemImage: "guitars")
                         }
+                        Text("Bonus Feature")
+                            .font(.title)
+                            .foregroundStyle(Color.chordFlashForeground)
+                        Text("Choose a note to find all chords that contain it")
+                            .font(.system(size: 15))
+                            .foregroundStyle(Color.chordFlashSubtitle)
+                        NavigationLink {
+                            ChordSearchView()
+                        } label: {
+                            MenuRow(title: "Chord Search", systemImage: "magnifyingglass")
+                        }
                     }
                     .buttonStyle(.plain)
                 }
                 .padding()
+                }
             }
             .chordFlashNavigationTitle()
         }
