@@ -87,20 +87,6 @@ struct ChordLibrary {
         ),
         Chord(
             type: .open,
-            name: "G",
-            frets: ["3", "2", "0", "0", "0", "3"],
-            fingerNumbers: ["2", "1", "", "", "", "3"],
-            notes: "G major"
-        ),
-        Chord(
-            type: .open,
-            name: "G7",
-            frets: ["3", "2", "0", "0", "0", "1"],
-            fingerNumbers: ["3", "2", "", "", "", "1"],
-            notes: "G dominant seventh"
-        ),
-        Chord(
-            type: .open,
             name: "D",
             frets: ["x", "x", "0", "2", "3", "2"],
             fingerNumbers: ["", "", "", "1", "3", "2"],
@@ -175,6 +161,20 @@ struct ChordLibrary {
             frets: ["x", "x", "3", "2", "1", "0"],
             fingerNumbers: ["", "", "3", "2", "1", ""],
             notes: "F major seventh"
+        ),
+        Chord(
+            type: .open,
+            name: "G",
+            frets: ["3", "2", "0", "0", "0", "3"],
+            fingerNumbers: ["2", "1", "", "", "", "3"],
+            notes: "G major"
+        ),
+        Chord(
+            type: .open,
+            name: "G7",
+            frets: ["3", "2", "0", "0", "0", "1"],
+            fingerNumbers: ["3", "2", "", "", "", "1"],
+            notes: "G dominant seventh"
         )
         ]
     }

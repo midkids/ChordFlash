@@ -25,6 +25,7 @@
 //    but allow a lower number to be set
 // 5. Create a search field for both open and bar chords
 
+import SwiftData
 import SwiftUI
 
 extension Color {
@@ -58,6 +59,10 @@ extension View {
 }
 
 struct ContentView: View {
+    @Environment(\.modelContext) private var modelContext
+    @State private var isShowingReloadResult = false
+    @State private var reloadFailed = false
+
     var body: some View {
         NavigationStack {
             ZStack {
@@ -132,6 +137,11 @@ struct ContentView: View {
                         } label: {
                             MenuRow(title: "Chord Search", systemImage: "magnifyingglass")
                         }
+                        Button(action: reloadSeedChords) {
+                            Label("Reload Seed Chords", systemImage: "arrow.clockwise")
+                                .padding(8)
+                        }
+                        .foregroundStyle(Color.chordFlashSubtitle)
                     }
                     .buttonStyle(.plain)
                 }
@@ -139,7 +149,29 @@ struct ContentView: View {
                 }
             }
             .chordFlashNavigationTitle()
+            .alert(
+                reloadFailed ? "Couldn’t Reload Seed Chords" : "Seed Chords Reloaded",
+                isPresented: $isShowingReloadResult
+            ) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                if reloadFailed {
+                    Text("Your saved chords are unchanged. Please try again.")
+                } else {
+                    Text("Your chord library now matches the chords bundled with this build.")
+                }
+            }
         }
+    }
+
+    private func reloadSeedChords() {
+        do {
+            try ChordStore.reloadSeedChords(in: modelContext)
+            reloadFailed = false
+        } catch {
+            reloadFailed = true
+        }
+        isShowingReloadResult = true
     }
 }
 
@@ -173,4 +205,5 @@ struct MenuRow: View {
 
 #Preview {
     ContentView()
+        .modelContainer(for: [Chord.self, ChordLibraryMetadata.self], inMemory: true)
 }
