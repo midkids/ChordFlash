@@ -18,6 +18,7 @@ struct ChordSearchView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Find chords containing a note")
                 .font(.headline)
+                .foregroundStyle(Color.chordFlashSubtitle)
 
             HStack {
                 TextField("Note, e.g. A, Bb, or C#", text: $noteInput)
